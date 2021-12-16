@@ -12,5 +12,5 @@ Welcome to the 42cabi wiki!
 ## 정보공유
 | 날짜 | 목적 |
 |---|---|
-| 2021/12/16 | [개발환경 세팅하기]() |
+| 2021/12/16 | [개발환경 세팅하기](https://github.com/innovationacademy-kr/42cabi/wiki/%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%B8%ED%8C%85%ED%95%98%EA%B8%B0) |
 
