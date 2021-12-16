@@ -2,7 +2,7 @@ Welcome to the 42cabi wiki!
 # 프로젝트 1차 회의록
 | 날짜 | 회의록 |
 |---|---|
-| 2021/12/15 | [1차 회의](https://github.com/innovationacademy-kr/42cabi/wiki/(%EC%B4%88%ED%98%B8%EA%B8%B0off%EB%AA%A8%EC%9E%84)1%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D_2021_12_15) |
-| 2021/12/16 | [2차 회의]() |
-| 2021/12/19 | [3차 회의]() |
-| 2021/12/20 | [4차 회의]() |
+| 2021/12/15 | [0주차 회의(정기)]() |
+| 2021/12/16 | [0주차 회의(팀)](https://github.com/innovationacademy-kr/42cabi/wiki/(%EC%B4%88%ED%98%B8%EA%B8%B0off%EB%AA%A8%EC%9E%84)1%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D_2021_12_15) |
+| 2021/12/19 | [1주차 회의(정기)]() |
+| 2021/12/20 | [1주차 회의(팀)]() |
