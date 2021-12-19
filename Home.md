@@ -17,3 +17,9 @@ Welcome to the 42cabi wiki!
 |---|---|
 | 2021/12/16 | [개발환경 세팅하기](https://github.com/innovationacademy-kr/42cabi/wiki/%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%B8%ED%8C%85%ED%95%98%EA%B8%B0) |
 
+## 🧩 링크
+| Info | Iink |
+|---|---|
+| ERD |[ERD cloud](https://www.erdcloud.com/d/dfbB6j63ATQFnaqLZ)|
+| Notion | [42cabi](https://www.notion.so/hyunja/42Cabi-55b53e7f782b42508e7d032366107d2b) |
+| 화면설계 | [figma](https://www.figma.com/file/Ik7TadPsCkPDiM0docKgKh/42Cabi?node-id=0%3A1) |
