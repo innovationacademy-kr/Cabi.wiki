@@ -31,7 +31,7 @@ sudo systemctl start nginx
 curl localhost
 ```
 
-<img src="https://reflective-red-24f.notion.site/image/https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2F58095792-7ea9-4213-9683-3d09e7609719%2F%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2021-12-22_%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE_1.52.34.png?table=block&id=f32bea73-6017-4179-9507-a452b85f46c3&spaceId=7973048c-6587-48ae-b8cc-353e1605fa0e&width=2000&userId=&cache=v2" width="500">
+<img src="https://reflective-red-24f.notion.site/image/https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2F58095792-7ea9-4213-9683-3d09e7609719%2F%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2021-12-22_%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE_1.52.34.png?table=block&id=f32bea73-6017-4179-9507-a452b85f46c3&spaceId=7973048c-6587-48ae-b8cc-353e1605fa0e&width=2000&userId=&cache=v2">
 
 <br>
 
@@ -61,6 +61,7 @@ cd node-v16.13.1-linux-x64/bin
 홀수 버전 - 테스트용
 
 <br>
+
 ## PATH 추가
 
 ```jsx
@@ -68,11 +69,13 @@ vi ~/.bash_profile
 source ~/.bash_profile
 ```
 
-![스크린샷 2021-12-22 오후 2.13.20.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/9babe5c9-a169-4e03-a8d6-0c788b1eba0e/스크린샷_2021-12-22_오후_2.13.20.png)
+![스크린샷 2021-12-22 오후 2.13.20.png](https://reflective-red-24f.notion.site/image/https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2F9babe5c9-a169-4e03-a8d6-0c788b1eba0e%2F%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2021-12-22_%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE_2.13.20.png?table=block&id=9eb28f29-c1e0-414d-aecd-a6715d22a27d&spaceId=7973048c-6587-48ae-b8cc-353e1605fa0e&width=2000&userId=&cache=v2)
 
 ```jsx
 sudo amazon-linux-extras list
 ```
+
+<br>
 
 ## Vite 설치
 
@@ -86,15 +89,17 @@ npm run build - 빌드용
 npx vite --host - 실행
 ```
 
+<br>
+
 ## Reverse Proxy
 
 ```jsx
 vi /etc/nginx/nginx.conf
 ```
 
-![스크린샷 2021-12-22 오후 2.44.30.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/2a3ec22c-9342-4a60-bd57-adf1a88e4d63/스크린샷_2021-12-22_오후_2.44.30.png)
+![스크린샷 2021-12-22 오후 2.44.30.png](https://reflective-red-24f.notion.site/image/https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2F2a3ec22c-9342-4a60-bd57-adf1a88e4d63%2F%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2021-12-22_%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE_2.44.30.png?table=block&id=bc94a45a-f348-42f8-89ea-5fc753be7da5&spaceId=7973048c-6587-48ae-b8cc-353e1605fa0e&width=2000&userId=&cache=v2)
 
-위와 같이 수정!!
+위와 같이 수정!
 
 ```jsx
 sudo nginx -t
