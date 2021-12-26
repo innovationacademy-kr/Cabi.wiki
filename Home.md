@@ -13,6 +13,7 @@ Welcome to the 42cabi wiki!
 |---|
 | [개발환경 세팅하기](https://github.com/innovationacademy-kr/42cabi/wiki/%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%B8%ED%8C%85%ED%95%98%EA%B8%B0) |
 |[Swagger 설정하기](https://github.com/innovationacademy-kr/42cabi/wiki/Swagger-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)|
+|[githun action 정보](https://www.notion.so/CI-CD-Github-Action-69f475fb19aa4f2c8e38f4ec60c294f3)|
 
 ## 🧩 링크
 | Info | Iink |
