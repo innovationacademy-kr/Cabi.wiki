@@ -2,11 +2,11 @@ Welcome to the 42cabi wiki!
 # 42 캐비닛 관리 서비스
 
 ## 📃 1차 프로젝트 회의록
-| 날짜 | 회의록 |
-|---|---|
-| 2021/12/15 ~ 2021/12/19 | [0주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/0%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D#0%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) |
-| 2021/12/20 ~ 2021/12/26 | [1주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/1%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) |
-| 2021/12/27 ~ 2022/01/02| [2주차 회의록]() |
+| 날짜 | 회의록 | stage |
+|---|---|---|
+| 2021/12/15 ~ 2021/12/19 | [0주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/0%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D#0%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) | 기획(시나리오), ERD, 화면설계 |
+| 2021/12/20 ~ 2021/12/26 | [1주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/1%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) | 개발 환경세팅, 서버 구축, CD/CD |
+| 2021/12/27 ~ 2022/01/02| [2주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/2%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) | |
 
 ## ℹ️ 정보공유
 | 자료 |
