@@ -17,6 +17,7 @@ Welcome to the 42cabi wiki!
 |[github action 정보](https://www.notion.so/CI-CD-Github-Action-69f475fb19aa4f2c8e38f4ec60c294f3)|
 |[CI](https://www.notion.so/hyunja/CI-dev-production-ec9eedde12184a5386f02410ecc4869e)|
 |[DB환경 세팅하기](https://github.com/innovationacademy-kr/42cabi/wiki/DB-%ED%99%98%EA%B2%BD%EC%84%A4%EC%A0%95)|
+|[Axios](https://www.notion.so/React-Axios-50c13ee51574487084218ae48fe095df)|
 
 ## 🧩 링크
 | Info | Iink |
