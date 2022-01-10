@@ -7,7 +7,8 @@ Welcome to the 42cabi wiki!
 | 2021/12/15 ~ 2021/12/19 | [0주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/0%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D#0%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) | 기획(시나리오), ERD, 화면설계 |
 | 2021/12/20 ~ 2021/12/26 | [1주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/1%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) | 개발 환경세팅, 서버 구축, CD/CD |
 | 2021/12/27 ~ 2022/01/02 | [2주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/2%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) | API 명세작성 및 구현, DB 연결 및 테스트 |
-| 2022/01/03 ~ 2022/01/09 | [3주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/3%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) | 프론트 구현 |
+| 2022/01/03 ~ 2022/01/09 | [3주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/3%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) | 프론트 구현, Oauth |
+| 2022/01/10 ~ 2022/01/16 | [4주차 회의록]() |
 
 ## ℹ️ Info
 | 자료 |
