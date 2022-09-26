@@ -12,6 +12,13 @@ Welcome to the 42cabi wiki!
 | 2022/01/17 ~ 2022/01/23 | [5주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/5%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) | 기능 디버깅, sentry & google analytics |
 | 2022/01/24 ~ | [6주차 회의록](https://github.com/innovationacademy-kr/42cabi/wiki/6%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EC%9D%98%EB%A1%9D) | 배포, 인수인계 |
 
+## 📃 3차 정책 문서
+| 회의록 | stage |
+|---|---|
+| [신규 사물함 정책](https://github.com/innovationacademy-kr/42cabi/wiki/공유-사물함-정책-및-동아리-사물함) | 공유 사물함 및 동아리 사물함 정책 |
+
+
+
 ## ℹ️ Info
 | 자료 |
 |---|
