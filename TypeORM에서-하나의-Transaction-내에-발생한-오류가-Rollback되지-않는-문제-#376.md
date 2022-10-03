@@ -67,8 +67,10 @@ async createMany(users: User[]) {
 <br/>
 
 Cabi의 `DDL`에서 `cabinet` 테이블에는 다음과 같은 `Column` 있습니다. <br/>
-``cabinet_status` varchar(16) NOT NULL DEFAULT 'AVAILABLE' COMMENT '사물함 상태',` <br/>
-기능을 구현하는 도중 `cabinet_status`가 될 수 있는 상태가 아래와 같이 변경되었습니다. <br/>
+````
+`cabinet_status` varchar(16) NOT NULL DEFAULT 'AVAILABLE' COMMENT '사물함 상태',
+````
+기능을 구현하는 도중 `cabinet_status` 가 될 수 있는 상태가 아래와 같이 변경되었습니다. <br/>
 
 💡 BEFORE
 ````
