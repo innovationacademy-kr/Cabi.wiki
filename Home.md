@@ -36,3 +36,8 @@ Welcome to the 42cabi wiki!
 | Notion | [42cabi](https://www.notion.so/hyunja/42Cabi-55b53e7f782b42508e7d032366107d2b) |
 | 화면설계 | [figma](https://www.figma.com/file/Ik7TadPsCkPDiM0docKgKh/42Cabi?node-id=0%3A1) |
 | API명세 | [Swagger](https://cabi.42cadet.kr/docs/) |
+
+## 💡 이슈 발생과 해결과정
+| Issue | Iink |
+|---|---|
+|[#376](https://github.com/innovationacademy-kr/42cabi/issues/376)| [해결과정을 정리한 링크] |
