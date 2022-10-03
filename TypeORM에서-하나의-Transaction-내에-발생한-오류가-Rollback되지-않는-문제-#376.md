@@ -102,10 +102,19 @@ enum CabinetStatusType {
 5. 고장난 상태
 6. 임시 비활성화된 상태
 
-이 과정에서 ``cabinet_status` varchar(16) NOT NULL DEFAULT 'AVAILABLE' COMMENT '사물함 상태',` 이 부분 때문에 
-바이트 수가 16이 넘는 상태가 생겨 캐비넷의 상태를 업데이트 하는 과정에서 에러가 발생했습니다.
+이 과정에서 ``cabinet_status` varchar(16) NOT NULL DEFAULT 'AVAILABLE' COMMENT '사물함 상태',` 
+이 부분 때문에 `NOT_SET_EXPIRE_FULL`, `SET_EXPIRE_AVAILABLE` 이 두가지 상태의 바이트 수가 16바이트를 넘어
+캐비넷의 상태를 업데이트 하는 과정에서 에러가 발생했습니다.
+따라서 이 경우 lent 테이블에 추가했던 값을 롤백하는 작업이 이루어져야 합니다.
 
-그러나 이 방법을 이용하니 예상과는 달리 쿼리문 수행 도중 문제가 발생했을 때 기존 변경사항을 롤백하는 과정이 이루어지지 않았습니다.
+
+⚠️ 그러나 이 방법을 이용하니 예상과는 달리 쿼리문 수행 도중 문제가 발생했을 때 기존 변경사항을 롤백하는 과정이 이루어지지 않았습니다.
+
+<br/><br/>
+
+## 쿼리문은 문제가 없어보이는데...?
+
+<br/>
 
 ````
 START TRANSACTION;
@@ -114,3 +123,31 @@ INSERT INTO `lent`(`lent_id`, `lent_user_id`, `lent_cabinet_id`, `lent_time`, `e
 UPDATE `cabinet` SET `cabinet_status` = 'NOT_SET_EXPIRE_FULL' WHERE `cabinet_id` IN (83); -- PARAMETERS: ["NOT_SET_EXPIRE_FULL",83]
 ROLLBACK;
 ````
+그래서 실제 수행된 쿼리문을 살펴보니 쿼리문 수행은 문제 없이 출력이 되어있습니다.
+실제 저 쿼리문을 `Datagrip`을 통해 실행하니 정상적으로 Rollback이 이루어집니다.
+
+<br/><br/>
+
+## 출력과 실제 동작 순서가 일치하지 않는다면..?
+
+<br/>
+
+이 일련의 과정은 `async await`을 통해 수행됩니다. 따라서 비동기 처리 함수에서 로그 출력은 동기화가 되지 않으므로 
+실제 동작이 일어난 시점과 로그가 출력된 시점이 다를 수도 있다는 의견을 `joopark`님이 제시해주셨습니다.
+DB에 접속하여 쿼리문을 날리는 일련의 과정도 네트워킹 과정이므로
+`Wireshark`를 통해 `network adapter`에서 실제로 패킷이 오고간 기록을 확인했습니다.`(Packet Sniff)`
+
+💡 그러나 이 기록도 실제 출력과 일치했습니다. 즉, 쿼리문 수행 순서가 엉켜서 생긴 문제는 아니었다는 것입니다.
+
+<br/><br/>
+
+# 3. 문제 해결 !! 🎉
+
+<br/><br/>
+
+## QueryRunner를 인자로 넣어서 쿼리문 수행
+
+<br/>
+
+
+
