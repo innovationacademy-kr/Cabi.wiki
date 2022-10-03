@@ -1,4 +1,4 @@
-# 1. 개요           
+# 1. 이슈 발생 배경           
 
 <br/><br/>
 
@@ -6,10 +6,13 @@
 
 <br/>
 
-/v3/api/lent/:cabinet_id API로 대여를 요청할 때 대여가 가능한 상황이라면<br/>
-1. lent table에 값을 추가한다. <br/>
-2. 현재 상태에 따라 다음 상태를 업데이트 하는 동작이 수행된다. <br/>
+`/v3/api/lent/:cabinet_id API`로 대여를 요청할 때 대여가 가능한 상황이라면 다음 프로세스가 수행됩니다. <br/>
+
+````
+1. lent 테이블에 값을 추가한다. <br/>
+2. 현재 캐비넷의 상태에 따라 다음 상태를 업데이트 하는 동작이 수행된다. <br/>
 3. 해당 대여 요청으로 캐비넷이 꽉차거나 이미 만료 시간이 설정된 사물함을 대여하게 되면 만료시간을 설정하는 동작이 이루어진다. <br/>
+````
 
 즉, 하나의 API에서 DB에 업데이트 되는 정보가 2가지 이상이므로  `Consistency`가 깨지는 문제가 발생할 수 있습니다.<br/>
 ex) ⚠️ 1번 요청은 성공을 했는데 2번 요청을 수행하다가 오류가 발생하면 상태가 변경되지 않은 상태로 대여 기록이 남아있는 문제가 발생.    <br/>
@@ -53,8 +56,8 @@ async createMany(users: User[]) {
   }
 }
 ````
-위 코드는 Nestjs 공식 문서에서 추천한 방식입니다. <br/>
-DateSource 클래스의 QueryRunner를 이용하여 트랜잭션을 이용하도록 되어있습니다. <br/>
+위 코드는 `Nest.js` 공식 문서에서 추천한 방식입니다. <br/>
+`DateSource` 클래스의 `QueryRunner`를 이용하여 `Transaction`을 이용하도록 가이드가 제시되어있습니다. <br/>
 기존에는 이 형태 그대로 Cabi 서비스에도 적용을 했습니다. <br/>
 
 <br/><br/>
@@ -63,7 +66,7 @@ DateSource 클래스의 QueryRunner를 이용하여 트랜잭션을 이용하도
 
 <br/>
 
-Cabi DDL에서 cabinet 테이블에는 다음과 같은 컬럼이 있습니다. <br/>
+Cabi의 `DDL`에서 `cabinet` 테이블에는 다음과 같은 `Column` 있습니다. <br/>
 ``cabinet_status` varchar(16) NOT NULL DEFAULT 'AVAILABLE' COMMENT '사물함 상태',` <br/>
 기능을 구현하는 도중 `cabinet_status`가 될 수 있는 상태가 아래와 같이 변경되었습니다. <br/>
 
