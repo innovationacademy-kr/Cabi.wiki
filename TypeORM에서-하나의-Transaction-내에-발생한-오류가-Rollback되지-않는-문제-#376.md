@@ -1,8 +1,8 @@
-# 1. 현재 상황           
+# 1. 개요           
 
 <br/><br/>
 
-## 발생하는 문제           
+## 기존 발생 문제           
 
 <br/>
 
@@ -16,7 +16,7 @@ ex) ⚠️ 1번 요청은 성공을 했는데 2번 요청을 수행하다가 오
 
 <br/><br/>
 
-## 문제 해결 방법   
+## 기존 문제 해결 방법   
 
 이 문제를 해결하기 위해 위 일련의 과정을 하나의 `Transaction`으로 묶어 도중에 하나의 요청이라도 실패를 하게 되면 <br/>
 변경사항을 모두 `Rollback`을 시키도록 해결하려고 했습니다. 그러나....    <br/>
@@ -24,12 +24,12 @@ ex) ⚠️ 1번 요청은 성공을 했는데 2번 요청을 수행하다가 오
 <br/><br/><br/>
 
 
-# 2. 요청 수행 결과가 Rollback되지 않는다?!  
+# 2. 새로운 문제, 요청 수행 결과가 Rollback되지 않는다?!  
 
 <br/>
 
 
-## 기존 방법
+## Transaction 처리 코드 형식
 
 <br/>
 
@@ -59,7 +59,7 @@ DateSource 클래스의 QueryRunner를 이용하여 트랜잭션을 이용하도
 
 <br/><br/>
 
-## 문제 발생
+## 오늘의 주제인 Rollback되지 않는 문제 발생
 
 <br/>
 
@@ -149,9 +149,65 @@ DB에 접속하여 쿼리문을 날리는 일련의 과정도 네트워킹 과�
 
 <br/><br/>
 
+typeorm github에 관련 이슈가 있는지 찾아보다가 결과를 못찾아서 구글링을 하다보니 <br/>
+https://stackoverflow.com/questions/68697866/typeorm-transaction-with-query-builder  <br/>
+스택 오버플로우에 저희와 동일한 문제가 발생한 사례가 있었습니다. <br/>
+질문자분은 스스로 문제를 해결하고 해결 방법을 공유해주셨는데요, <br/>
+그 해결방법대로 코드를 수정해봤습니다. <br/>
+
+<br/><br/>
+
 ## QueryRunner를 인자로 넣어서 쿼리문 수행
 
 <br/>
 
+````
+async lentCabinet(
+    user_id: number,
+    cabinet_id: number,
+  ): Promise<void> {
+    const lent_time = new Date();
+    let expire_time: Date | null = null;
+    await this.lentRepository.createQueryBuilder(this.lentCabinet.name)
+    .insert()
+    .into(Lent)
+    .values({
+      lent_user_id: user_id,
+      lent_cabinet_id: cabinet_id,
+      lent_time: lent_time,
+      expire_time: expire_time,
+    })
+    .execute();
+  }
+````
+<br/>
+위 코드는 기존에 작성되어있던 `Repository` 함수입니다. <br/>
+<br/>
+````
+async lentCabinet(
+    user_id: number,
+    cabinet_id: number,
+    queryRunner: QueryRunner,
+  ): Promise<void> {
+    const lent_time = new Date();
+    let expire_time: Date | null = null;
+    await this.lentRepository.createQueryBuilder(this.lentCabinet.name, queryRunner)
+    .insert()
+    .into(Lent)
+    .values({
+      lent_user_id: user_id,
+      lent_cabinet_id: cabinet_id,
+      lent_time: lent_time,
+      expire_time: expire_time,
+    })
+    .execute();
+  }
+````
+<br/>
+그리고 위는 새로 작성한 정상적으로 Rollback이 이루어지는 코드입니다.<br/>
 
+`Transaction`을 시작했던 `QueryRunner`의 인스턴스를 <br/>
+그대로 `Repository`함수에서 `createQueryBuilder` 함수의 인자로 넣어주어야 정상적으로 롤백이 이루어집니다. <br/>
+기존에 사용했던 코드로는 transaction을 시작한 프로세스와 실제로 쿼리문을 수행하게되는 프로세스가 서로 달라 <br/>
+`lentCabinet` `Repository` 수행문이 하나의 `Transaction`으로 취급하지 않아 롤백이 되지 않았던 것으로 추정됩니다. <br/>
 
