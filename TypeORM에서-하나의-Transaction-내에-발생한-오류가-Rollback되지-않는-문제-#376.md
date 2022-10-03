@@ -27,6 +27,11 @@ ex) ⚠️ 1번 요청은 성공을 했는데 2번 요청을 수행하다가 오
 
 <br/>
 
+
+## 기존 방법
+
+<br/>
+
 ````
 async createMany(users: User[]) {
   const queryRunner = this.dataSource.createQueryRunner();
@@ -46,4 +51,66 @@ async createMany(users: User[]) {
     await queryRunner.release();
   }
 }
+````
+위 코드는 Nestjs 공식 문서에서 추천한 방식입니다.
+DateSource 클래스의 QueryRunner를 이용하여 트랜잭션을 이용하도록 되어있습니다.
+기존에는 이 형태 그대로 Cabi 서비스에도 적용을 했습니다.
+
+<br/><br/>
+
+## 문제 발생
+
+<br/>
+
+Cabi DDL에서 cabinet 테이블에는 다음과 같은 컬럼이 있습니다.
+``cabinet_status` varchar(16) NOT NULL DEFAULT 'AVAILABLE' COMMENT '사물함 상태',`
+기능을 구현하는 도중 `cabinet_status`가 될 수 있는 상태가 아래와 같이 변경되었습니다.
+
+💡 BEFORE
+````
+enum CabinetStatusType {
+  AVAILABLE = 'AVAILABLE',
+  FULL = 'FULL',
+  BROKEN = 'BROKEN',
+  BANNED = 'BANNED',
+}
+````
+
+💡 AFTER
+````
+enum CabinetStatusType {
+  AVAILABLE = 'AVAILABLE',
+  NOT_SET_EXPIRE_FULL = 'NOT_SET_EXPIRE_FULL',
+  SET_EXPIRE_FULL = 'SET_EXPIRE_FULL',
+  SET_EXPIRE_AVAILABLE = 'SET_EXPIRE_AVAILABLE',
+  BROKEN = 'BROKEN',
+  BANNED = 'BANNED',
+}
+````
+
+이렇게 변경한 이유는 현재 사물함 정책을 준수하기 위함입니다. 현재 사물함 정책은 다음과 같습니다.
+1. 공유사물함은 최대 3인이 이용할 수 있다.
+2. 3인이 대여를 하기 전에는 무기한으로 사용을 할 수 있다.
+3. 3인이 대여를 하는 순간, 3번째 대여자의 `lent_time`을 기준으로 45일 동안 대여가 가능합니다. (`expire_time`이 `lent_time + 45일`로 설정)
+4. 이때 모든 사용자의 만료시간이 3번째 대여자의 `expire_time`으로 설정됩니다.
+
+이와 같은 이유로 캐비넷의 상태는 6가지가 됩니다.
+1. 만료시간이 설정되지 않았고 자리가 남아있는 상태
+2. 만료시간이 설정되지 않았고 자리가 꽉 찬 상태
+3. 만료시간이 설정되었고 자리가 꽉 찬 상태
+4. 만료시간이 설정되었고 자리가 남아있는 상태
+5. 고장난 상태
+6. 임시 비활성화된 상태
+
+이 과정에서 ``cabinet_status` varchar(16) NOT NULL DEFAULT 'AVAILABLE' COMMENT '사물함 상태',` 이 부분 때문에 
+바이트 수가 16이 넘는 상태가 생겨 캐비넷의 상태를 업데이트 하는 과정에서 에러가 발생했습니다.
+
+그러나 이 방법을 이용하니 예상과는 달리 쿼리문 수행 도중 문제가 발생했을 때 기존 변경사항을 롤백하는 과정이 이루어지지 않았습니다.
+
+````
+START TRANSACTION;
+SELECT `Cabinet`.`cabinet_id` AS `Cabinet_cabinet_id`, `Cabinet`.`cabinet_num` AS `Cabinet_cabinet_num`, `Cabinet`.`location` AS `Cabinet_location`, `Cabinet`.`floor` AS `Cabinet_floor`, `Cabinet`.`section` AS `Cabinet_section`, `Cabinet`.`cabinet_status` AS `Cabinet_cabinet_status`, `Cabinet`.`lent_type` AS `Cabinet_lent_type`, `Cabinet`.`max_user` AS `Cabinet_max_user`, `Cabinet`.`min_user` AS `Cabinet_min_user`, `Cabinet`.`memo` AS `Cabinet_memo`, `Cabinet`.`title` AS `Cabinet_title` FROM `cabinet` `Cabinet` WHERE (`Cabinet`.`cabinet_id` = 83) LIMIT 1; -- PARAMETERS: [83]
+INSERT INTO `lent`(`lent_id`, `lent_user_id`, `lent_cabinet_id`, `lent_time`, `expire_time`) VALUES (DEFAULT, 110819,83,'2022-10-03 15:08:33',null); -- PARAMETERS: [110819,83,"2022-10-03T06:08:54.252Z",null]
+UPDATE `cabinet` SET `cabinet_status` = 'NOT_SET_EXPIRE_FULL' WHERE `cabinet_id` IN (83); -- PARAMETERS: ["NOT_SET_EXPIRE_FULL",83]
+ROLLBACK;
 ````
