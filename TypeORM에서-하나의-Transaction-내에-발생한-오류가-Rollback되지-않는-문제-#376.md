@@ -27,7 +27,8 @@ ex) ⚠️ 1번 요청은 성공을 했는데 2번 요청을 수행하다가 오
 
 <br/>
 
-`async createMany(users: User[]) {
+````
+async createMany(users: User[]) {
   const queryRunner = this.dataSource.createQueryRunner();
 
   await queryRunner.connect();
@@ -44,4 +45,5 @@ ex) ⚠️ 1번 요청은 성공을 했는데 2번 요청을 수행하다가 오
     // you need to release a queryRunner which was manually instantiated
     await queryRunner.release();
   }
-}`
+}
+````
