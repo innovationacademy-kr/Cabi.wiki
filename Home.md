@@ -40,4 +40,4 @@ Welcome to the 42cabi wiki!
 ## 💡 이슈 발생과 해결과정
 | Issue | Iink |
 |---|---|
-|[#376](https://github.com/innovationacademy-kr/42cabi/issues/376)| [이슈 해결 정리](https://github.com/innovationacademy-kr/42cabi/wiki/TypeORM%EC%97%90%EC%84%9C-%ED%95%98%EB%82%98%EC%9D%98-Transaction-%EB%82%B4%EC%97%90-%EB%B0%9C%EC%83%9D%ED%95%9C-%EC%98%A4%EB%A5%98%EA%B0%80-Rollback%EB%90%98%EC%A7%80-%EC%95%8A%EC%9D%80-%EB%AC%B8%EC%A0%9C-%23376) |
+|[#376](https://github.com/innovationacademy-kr/42cabi/issues/376)| [트랜잭션에서 롤백이 안되는 문제](https://github.com/innovationacademy-kr/42cabi/wiki/TypeORM%EC%97%90%EC%84%9C-%ED%95%98%EB%82%98%EC%9D%98-Transaction-%EB%82%B4%EC%97%90-%EB%B0%9C%EC%83%9D%ED%95%9C-%EC%98%A4%EB%A5%98%EA%B0%80-Rollback%EB%90%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EB%AC%B8%EC%A0%9C-%23376) |
