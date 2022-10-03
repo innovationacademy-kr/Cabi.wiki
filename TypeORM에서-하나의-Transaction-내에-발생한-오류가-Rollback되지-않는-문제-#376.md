@@ -109,8 +109,11 @@ enum CabinetStatusType {
 5. 고장난 상태
 6. 임시 비활성화된 상태
 ````
-이 과정에서 ``cabinet_status` varchar(16) NOT NULL DEFAULT 'AVAILABLE' COMMENT '사물함 상태',` <br/>
-이 부분 때문에 `NOT_SET_EXPIRE_FULL`, `SET_EXPIRE_AVAILABLE` 이 두가지 상태의 바이트 수가 16바이트를 넘어 <br/>
+이 과정에서 
+````
+`cabinet_status` varchar(16) NOT NULL DEFAULT 'AVAILABLE' COMMENT '사물함 상태',
+````
+이 부분 때문에 `NOT_SET_EXPIRE_FULL` , `SET_EXPIRE_AVAILABLE` 이 두가지 상태의 바이트 수가 16바이트를 넘어 <br/>
 캐비넷의 상태를 업데이트 하는 과정에서 에러가 발생했습니다. <br/>
 따라서 이 경우 lent 테이블에 추가했던 값을 롤백하는 작업이 이루어져야 합니다. <br/>
 
@@ -186,6 +189,7 @@ async lentCabinet(
 <br/>
 위 코드는 기존에 작성되어있던 `Repository` 함수입니다. <br/>
 <br/>
+
 ````
 async lentCabinet(
     user_id: number,
@@ -206,6 +210,7 @@ async lentCabinet(
     .execute();
   }
 ````
+
 <br/>
 그리고 위는 새로 작성한 정상적으로 Rollback이 이루어지는 코드입니다.<br/>
 
