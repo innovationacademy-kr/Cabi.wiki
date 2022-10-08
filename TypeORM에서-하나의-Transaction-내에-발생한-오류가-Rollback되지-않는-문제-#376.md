@@ -218,6 +218,6 @@ async lentCabinet(
 
 `Transaction`을 시작했던 `QueryRunner`의 인스턴스를 <br/>
 그대로 `Repository`함수에서 `createQueryBuilder` 함수의 인자로 넣어주어야 정상적으로 롤백이 이루어집니다. <br/>
-기존에 사용했던 코드로는 transaction을 시작한 프로세스와 실제로 쿼리문을 수행하게되는 프로세스가 서로 달라 <br/>
+기존에 사용했던 코드로는 transaction을 시작한 인스턴스와 실제로 쿼리문을 수행하게되는 인스턴스가 서로 달라 <br/>
 `lentCabinet` `Repository` 수행문이 하나의 `Transaction`으로 취급하지 않아 롤백이 되지 않았던 것으로 추정됩니다. <br/>
 
